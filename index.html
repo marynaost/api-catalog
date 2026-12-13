@@ -1,10 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  class="bg-stone-200 text-slate-900 transition-[background-color,color] duration-300 dark:bg-slate-900 dark:text-slate-100"
+>
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rick and Morty Catalog</title>
+    <!-- Runs before the first paint, so that the page does not flash in the wrong theme. -->
+    <script>
+      ;(() => {
+        let theme = null
+        try {
+          theme = localStorage.getItem('theme')
+        } catch {
+          // The browser blocks the storage: use the system theme.
+        }
+        const isDark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', isDark)
+      })()
+    </script>
+    <!-- Linked here, not imported in main.tsx: the dev server would add it too late. -->
+    <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
     <div id="root"></div>

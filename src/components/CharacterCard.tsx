@@ -6,7 +6,7 @@ interface CharacterCardProps {
 
 export function CharacterCard({ character }: CharacterCardProps) {
   return (
-    <article className="overflow-hidden rounded-xl bg-slate-800 shadow-lg">
+    <article className="overflow-hidden rounded-xl bg-white shadow-lg transition-[background-color] duration-300 dark:bg-slate-800">
       <img
         src={character.image}
         alt={character.name}

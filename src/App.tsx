@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { fetchCharacters, type CharactersPage, type CharactersQuery } from './api/characters'
 import { CharacterCard } from './components/CharacterCard'
+import { ThemeToggle } from './components/ThemeToggle'
 
 const SEARCH_DELAY_MS = 600
 const NON_LATIN_LETTER = /(?!\p{Script=Latin})\p{L}/u
+const BUTTON_CLASS =
+  'cursor-pointer rounded-lg bg-slate-900 px-5 py-2 font-semibold text-white transition-colors duration-300 hover:bg-slate-700 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 dark:bg-lime-400 dark:text-slate-900 dark:hover:bg-lime-300'
 
 type CatalogState =
   | { status: 'loading'; totalPages: number }
@@ -57,7 +60,8 @@ function App() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-900 px-4 py-10 text-slate-100">
+    <main className="relative min-h-screen px-4 py-10">
+      <ThemeToggle />
       <div className="mx-auto max-w-6xl">
         <h1 className="mb-10 text-center text-4xl font-bold">Rick and Morty Catalog</h1>
 
@@ -67,14 +71,14 @@ function App() {
           placeholder="Search by name"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          className="mx-auto mb-10 block w-full max-w-md rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 placeholder:text-slate-400"
+          className="mx-auto mb-10 block w-full max-w-md rounded-lg border border-stone-500 bg-white px-4 py-2 transition-[background-color,border-color] duration-300 placeholder:text-current/60 dark:border-slate-600 dark:bg-slate-800"
         />
 
         {state.status === 'loading' && (
           <div role="status" className="flex flex-col items-center gap-4 py-16">
             <div
               aria-hidden="true"
-              className="size-12 animate-spin rounded-full border-4 border-slate-600 border-t-lime-400"
+              className="size-12 animate-spin rounded-full border-4 border-stone-400 border-t-slate-900 transition-[border-color] duration-300 dark:border-slate-600 dark:border-t-lime-400"
             />
             <p>Loading characters…</p>
           </div>
@@ -86,7 +90,7 @@ function App() {
             <button
               type="button"
               onClick={() => loadCharacters({ ...query })}
-              className="cursor-pointer rounded-lg bg-lime-400 px-5 py-2 font-semibold text-slate-900 hover:bg-lime-300"
+              className={BUTTON_CLASS}
             >
               Try again
             </button>
@@ -120,7 +124,7 @@ function App() {
               type="button"
               aria-disabled={!canGoBack}
               onClick={() => canGoBack && changePage(query.page - 1)}
-              className="cursor-pointer rounded-lg bg-lime-400 px-5 py-2 font-semibold text-slate-900 hover:bg-lime-300 aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
+              className={BUTTON_CLASS}
             >
               Previous
             </button>
@@ -131,7 +135,7 @@ function App() {
               type="button"
               aria-disabled={!canGoForward}
               onClick={() => canGoForward && changePage(query.page + 1)}
-              className="cursor-pointer rounded-lg bg-lime-400 px-5 py-2 font-semibold text-slate-900 hover:bg-lime-300 aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
+              className={BUTTON_CLASS}
             >
               Next
             </button>
