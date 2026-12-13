@@ -1,5 +1,4 @@
 const CHARACTERS_URL = 'https://rickandmortyapi.com/api/character'
-const CHARACTERS_LIMIT = 12
 const REQUEST_TIMEOUT_MS = 10_000
 
 export interface Character {
@@ -8,19 +7,38 @@ export interface Character {
   image: string
 }
 
+export interface CharactersQuery {
+  name: string
+  page: number
+}
+
+export interface CharactersPage {
+  characters: Character[]
+  totalPages: number
+}
+
 interface CharactersResponse {
+  info: { pages: number }
   results: Character[]
 }
 
-export async function fetchCharacters(): Promise<Character[]> {
-  const response = await fetch(CHARACTERS_URL, {
+export async function fetchCharacters({ name, page }: CharactersQuery): Promise<CharactersPage> {
+  const params = new URLSearchParams({ page: String(page) })
+  if (name) params.set('name', name)
+
+  const response = await fetch(`${CHARACTERS_URL}?${params}`, {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
+
+  // The API answers 404 when no character matches the name.
+  if (name && response.status === 404) {
+    return { characters: [], totalPages: 0 }
+  }
 
   if (!response.ok) {
     throw new Error(`Characters request failed with status ${response.status}`)
   }
 
   const data: CharactersResponse = await response.json()
-  return data.results.slice(0, CHARACTERS_LIMIT)
+  return { characters: data.results, totalPages: data.info.pages }
 }
