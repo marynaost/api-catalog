@@ -5,6 +5,14 @@ export interface Character {
   id: number
   name: string
   image: string
+  status?: string | null
+  species?: string | null
+  type?: string | null
+  gender?: string | null
+  origin?: { name?: string | null } | null
+  location?: { name?: string | null } | null
+  /** Episode URLs, for example https://rickandmortyapi.com/api/episode/28. */
+  episode?: string[] | null
 }
 
 export interface CharactersQuery {

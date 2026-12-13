@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
-import { fetchCharacters, type CharactersPage, type CharactersQuery } from './api/characters'
+import {
+  fetchCharacters,
+  type Character,
+  type CharactersPage,
+  type CharactersQuery,
+} from './api/characters'
 import { CharacterCard } from './components/CharacterCard'
+import { CharacterDialog } from './components/CharacterDialog'
 import { ThemeToggle } from './components/ThemeToggle'
 
 const SEARCH_DELAY_MS = 600
@@ -17,6 +23,7 @@ function App() {
   const [state, setState] = useState<CatalogState>({ status: 'loading', totalPages: 0 })
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState<CharactersQuery>({ name: '', page: 1 })
+  const [selected, setSelected] = useState<Character | null>(null)
 
   useEffect(() => {
     const name = search.trim().replace(/\s+/g, ' ')
@@ -110,7 +117,7 @@ function App() {
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {state.characters.map((character) => (
               <li key={character.id}>
-                <CharacterCard character={character} />
+                <CharacterCard character={character} onOpen={() => setSelected(character)} />
               </li>
             ))}
           </ul>
@@ -142,6 +149,8 @@ function App() {
           </nav>
         )}
       </div>
+
+      {selected && <CharacterDialog character={selected} onClose={() => setSelected(null)} />}
     </main>
   )
 }

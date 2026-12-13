@@ -5,6 +5,12 @@
 @layer base {
   html {
     color-scheme: light;
+    /* Keeps the page in place when an open dialog hides the scrollbar. */
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   html.dark {
