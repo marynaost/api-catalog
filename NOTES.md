@@ -1,5 +1,7 @@
 # Notes
 
+Live: https://marynaost.github.io/api-catalog/
+
 ## Feature 1
 
 ### Prompt
